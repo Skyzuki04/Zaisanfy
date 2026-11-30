@@ -165,8 +165,30 @@ export class RouteError extends Error {}
 export type RouteKeys = { google?: string; ors?: string };
 
 export async function planRoute(origin: Point, properties: Property[], keys: RouteKeys = {}): Promise<RoutePlan> {
-  // Google si hay llave; si no, OpenRouteService (gratis); si no, estimado en línea recta
-  const source: RoutePlan["source"] = keys.google ? "google" : keys.ors ? "ors" : "estimado";
+  // Google si hay llave; si no, OpenRouteService (gratis); si no, estimado en línea recta.
+  // Si un proveedor falla (llave mala, API apagada, sin cuota), se intenta con el siguiente.
+  const sources: RoutePlan["source"][] = [];
+  if (keys.google) sources.push("google");
+  if (keys.ors) sources.push("ors");
+  sources.push("estimado");
+  let lastError: unknown = null;
+  for (const source of sources) {
+    try {
+      return await planWith(source, origin, properties, keys);
+    } catch (e) {
+      if (e instanceof RouteError) {
+        // sin mapas no se puede salir de una dirección escrita: se pide la ubicación actual
+        if (source === "estimado" && lastError) throw new RouteError("El servicio de mapas no respondió. Usa tu ubicación actual e intenta de nuevo.");
+        throw e;
+      }
+      console.error(`ruta: falló ${source}`, e);
+      lastError = lastError ?? e;
+    }
+  }
+  throw lastError;
+}
+
+async function planWith(source: RoutePlan["source"], origin: Point, properties: Property[], keys: RouteKeys): Promise<RoutePlan> {
   const skipped: RoutePlan["skipped"] = [];
   const stops: Stop[] = [];
   for (const p of properties) {
