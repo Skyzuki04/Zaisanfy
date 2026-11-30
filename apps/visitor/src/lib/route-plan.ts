@@ -64,10 +64,12 @@ async function googleMatrix(key: string, origin: Point, stops: Stop[]): Promise<
 
 // --- Gratis y sin tarjeta: OpenRouteService (matriz de tiempos + buscar direcciones) ---
 // https://openrouteservice.org/dev/#/api-docs/v2/matrix
-const ORS = "https://api.openrouteservice.org";
+// api.openrouteservice.org responde 410 desde el 28 abr 2026: ahora todo vive en api.heigit.org
+const ORS = "https://api.heigit.org/openrouteservice";
+const ORS_GEOCODE = "https://api.heigit.org/pelias/v1/search";
 
 async function orsGeocode(key: string, address: string): Promise<{ lat: number; lng: number } | null> {
-  const url = new URL(`${ORS}/geocode/search`);
+  const url = new URL(ORS_GEOCODE);
   url.searchParams.set("api_key", key);
   url.searchParams.set("text", address);
   url.searchParams.set("boundary.country", "MX");

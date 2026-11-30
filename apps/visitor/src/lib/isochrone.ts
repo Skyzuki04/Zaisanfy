@@ -41,7 +41,8 @@ async function mapboxZone(token: string, c: LatLng, minutes: Minutes): Promise<Z
 // --- Gratis y sin tarjeta: OpenRouteService Isochrones ---
 // https://openrouteservice.org/dev/#/api-docs/v2/isochrones
 async function orsZone(key: string, c: LatLng, minutes: Minutes): Promise<Zone> {
-  const res = await fetch("https://api.openrouteservice.org/v2/isochrones/driving-car", {
+  // api.openrouteservice.org responde 410 desde el 28 abr 2026: la API se mudó a api.heigit.org
+  const res = await fetch("https://api.heigit.org/openrouteservice/v2/isochrones/driving-car", {
     method: "POST",
     headers: { Authorization: key, "Content-Type": "application/json", Accept: "application/geo+json" },
     body: JSON.stringify({ locations: [[c.lng, c.lat]], range: [minutes * 60], range_type: "time", smoothing: 25 }),
