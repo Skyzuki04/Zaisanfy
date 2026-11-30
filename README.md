@@ -17,7 +17,7 @@ Un solo repositorio (monorepo) con las 3 apps de la "Tríada Desacoplada" del SR
 |---|---|---|---|
 | `apps/visitor` | Escaparate público (`www.zaisanfy.com`) | Next.js (SSR/ISR) | F1 y F2 |
 | `apps/partner` | Consola de socios (`app.zaisanfy.com`) | Vite + React | F1 y F2 |
-| `apps/admin` | Núcleo administrativo (`admin-core.zaisanfy.com`) | Refine (pendiente) | Fuera de F1/F2 |
+| `apps/admin` | Núcleo administrativo (`admin-core.zaisanfy.com`) | Vite + React | F3/F4 (RF-ADM-01 a 03) |
 | `packages/schemas` | Esquemas Zod compartidos (modelo de datos) | TypeScript + Zod | F1 (DATA-01) |
 
 Servicios: **Supabase** (base de datos, Auth y RLS) · **Cloudinary** (fotos y 360).
@@ -30,6 +30,7 @@ Servicios: **Supabase** (base de datos, Auth y RLS) · **Cloudinary** (fotos y 3
 - **Consola de socios** (`apps/partner`): vendedores publican y administran propiedades (fotos, 360, estados); creativos editan su perfil y portafolio.
   Los dos atienden sus **Solicitudes**.
 - Las dos apps usan la misma cuenta de Supabase y se pasan la sesión al cruzar de una a otra (ver [docs/flujos.md](docs/flujos.md)).
+- **Núcleo administrativo** (`apps/admin`): solo el rol admin. Usuarios (roles, suspensión, impersonación), reportes antitrolls, SEO/GEO Score y métricas (ver [apps/admin/README.md](apps/admin/README.md)).
 
 ## Cómo correrlo
 
