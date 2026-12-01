@@ -3,7 +3,7 @@ import PropertyCard from "@/components/PropertyCard";
 import SearchForm from "@/components/SearchForm";
 import IsochroneSearch, { type MapProperty } from "@/components/IsochroneSearch";
 import { orderedPhotos } from "@/lib/photos";
-import { cld } from "@/lib/cloudinary";
+import { cld, cldSrcSet } from "@/lib/cloudinary";
 import { hasFilters, parseFilters, searchProperties, toQuery } from "@/lib/search";
 import { getIsochrone } from "@/lib/isochrone";
 import { getSponsored } from "@/lib/ads";
@@ -30,7 +30,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
   return (
     <>
       <section className={`hero ${heroPhoto ? "with-photo" : ""}`}>
-        {heroPhoto && <img className="hero-photo" src={cld(heroPhoto, 1600)} alt="" fetchPriority="high" />}
+        {heroPhoto && <img className="hero-photo" src={cld(heroPhoto, 1600)} srcSet={cldSrcSet(heroPhoto)} sizes="100vw" alt="" fetchPriority="high" />}
         <div className="hero-orbit" aria-hidden="true" />
         <div className="hero-inner">
           <div className="hero-row">
